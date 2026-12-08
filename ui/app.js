@@ -21,7 +21,7 @@ function bars(labels, series, o = {}) {
     series.forEach((se, j) => {
       const v = se.data[i], x = pl + g * i + (g - bw * series.length) / 2 + bw * j, y0 = y(0), y1 = y(v);
       const col = v < 0 && o.negRed ? C('--red') : se.color;
-      s += `<rect x="${x}" y="${Math.min(y0, y1)}" width="${bw - 3}" height="${Math.max(1.5, Math.abs(y1 - y0))}" rx="3" fill="${col}"/>`;
+      s += `<rect x="${x}" y="${Math.min(y0, y1)}" width="${bw - 3}" height="${Math.max(1.5, Math.abs(y1 - y0))}" rx="1" fill="${col}"/>`;
       s += `<text x="${x + (bw - 3) / 2}" y="${v >= 0 ? y1 - 5 : y0 - 5}" font-size="${series.length > 1 ? 9 : 10.5}" font-weight="600" text-anchor="middle" fill="${col}">${vlab(v, o.dec ?? 0)}</text>`;
     });
     s += `<text x="${pl + g * i + g / 2}" y="${H - 8}" font-size="11" text-anchor="middle" fill="${C('--muted')}">${l}</text>`;
@@ -46,7 +46,7 @@ function hbars(items, o = {}) {
   const mx = Math.max(...items.map(i => i.v)), W = 360, rh = 30, lw = 142, H = items.length * rh + 4;
   let s = `<svg viewBox="0 0 ${W} ${H}">`;
   items.forEach((it, i) => { const w = (W - lw - 70) * it.v / mx;
-    s += `<text x="0" y="${i * rh + 19}" font-size="11" fill="${C('--text')}">${it.l}</text><rect x="${lw}" y="${i * rh + 7}" width="${Math.max(2, w)}" height="17" rx="4" fill="${it.c || C('--chart1')}"/><text x="${lw + w + 6}" y="${i * rh + 20}" font-size="11" font-weight="600" fill="${C('--text')}">${it.t || nf(it.v, o.dec ?? 0) + (o.unit ? ' ' + o.unit : '')}</text>`; });
+    s += `<text x="0" y="${i * rh + 19}" font-size="11" fill="${C('--text')}">${it.l}</text><rect x="${lw}" y="${i * rh + 7}" width="${Math.max(2, w)}" height="17" rx="1" fill="${it.c || C('--chart1')}"/><text x="${lw + w + 6}" y="${i * rh + 20}" font-size="11" font-weight="600" fill="${C('--text')}">${it.t || nf(it.v, o.dec ?? 0) + (o.unit ? ' ' + o.unit : '')}</text>`; });
   return s + `</svg>`;
 }
 function donut(parts, center) {
