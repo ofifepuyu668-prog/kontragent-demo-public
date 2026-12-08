@@ -43,9 +43,8 @@ table.t td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:t
 .hero .light{background:rgba(255,59,48,.12)}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .kpi{background:var(--bg);border-radius:var(--radius-s);padding:10px}
-.kpi .v{font-size:18px;font-weight:700}.kpi .l{font-size:12px;color:var(--muted)}.kpi .d{font-size:12px}
+.kpi .v{font-size:17px;font-weight:700;white-space:nowrap}.kpi .l{font-size:12px;color:var(--muted)}.kpi .d{font-size:12px}
 .up{color:var(--green)}.dn{color:var(--red)}
-.hero .up{color:#9ff0bf}.hero .dn{color:#ffb3b3}
 /* закладки досье - переносятся, без горизонтальной прокрутки */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:980px;padding:6px 12px;font-size:13.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
@@ -81,6 +80,11 @@ table.t td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:t
  .main{padding:14px 12px 96px}
  .topbar h1{font-size:calc(var(--h1) - 4px)}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis .kpi:last-child{grid-column:1/-1}
+ .topbar{flex-wrap:nowrap}
+ .topbar .row{flex-wrap:nowrap;gap:6px}
+ .topbar .btn.s{padding:6px 9px;font-size:12.5px}
+ .back{white-space:nowrap}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .charts,.grid2{grid-template-columns:1fr}
  table.t thead{display:none}
@@ -275,7 +279,7 @@ T.dec=()=>`<div class="card"><h3>Заключение РОПа</h3><p class="sma
 <h3>Решение</h3><textarea class="input" rows="3" placeholder="Комментарий к решению"></textarea></div>`;
 function dossierBody(){return T[curTab]()}
 S.deal=()=>`
-<div class="topbar"><span class="back" data-go="deals">‹ Сделки</span><div class="row"><button class="btn s" data-go="export">⇩ Выгрузка</button><button class="btn s">↻ Обновить досье</button></div></div>
+<div class="topbar"><span class="back" data-go="deals">‹ Сделки</span><div class="row"><button class="btn s" data-go="export">⇩ Выгрузка</button><button class="btn s">↻ Обновить</button></div></div>
 <div class="hero"><div class="muted small">Сделка №${CO.deal} · заявка покупателя · ${CO.amount} · отсрочка 30 дн. · Ждёт решения</div>
 <div class="name">${CO.name}</div><div class="muted small">ИНН ${CO.inn} · ОГРН ${CO.ogrn} · с 1992 года</div>
 <div class="light"><span class="dot d-red" style="width:14px;height:14px"></span>Красный: 1 критичный риск, 8 - важно учесть</div>
