@@ -1,0 +1,332 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Контрагент Скан - Вариант 1 - светлый, в стиле Apple</title><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+.app{display:flex;min-height:100vh}
+.side{width:232px;flex:none;background:var(--side);color:var(--side-text);padding:18px 12px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+.side .brand{padding:6px 10px 18px}.side .brand b{display:block;font-size:16px}.side .brand span{font-size:12px;opacity:.7}
+.side a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:var(--side-text);font-size:14.5px;cursor:pointer}
+.side a.on{background:var(--side-active);font-weight:600}
+.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.55;padding:14px 10px 4px}
+.main{flex:1;min-width:0;padding:22px 28px 90px;max-width:1180px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.topbar h1{font-size:var(--h1);font-weight:var(--weight-h);margin:0;letter-spacing:-.01em}
+.back{font-size:14px;cursor:pointer;color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card h2{font-size:18px;font-weight:var(--weight-h);margin:0 0 12px}
+.card h3{font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.s{padding:5px 10px;font-size:13px}
+.input{width:100%;border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 12px;font:inherit;background:var(--card);color:var(--text)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.t-red{background:var(--red-soft);color:var(--red)}.t-or{background:var(--orange-soft);color:var(--orange)}.t-gr{background:var(--green-soft);color:var(--green)}.t-gy{background:rgba(0,0,0,.05);color:var(--muted)}.t-bl{background:var(--accent-soft);color:var(--accent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.d-red{background:var(--red)}.d-or{background:var(--orange)}.d-gr{background:var(--green)}
+.kv{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 12px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.list .it{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}.list .it:first-child{border-top:0}
+.it .grow{flex:1;min-width:0}
+.src{font-size:12px;color:var(--accent)}
+/* таблица -> карточки на телефоне */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+table.t td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{text-align:right;white-space:nowrap}
+/* герой досье */
+.hero{border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero .name{font-size:20px;font-weight:var(--weight-h);overflow-wrap:anywhere}
+.light{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:var(--radius-s);background:var(--red-soft);color:var(--red);font-weight:600}
+.hero .light{background:rgba(255,59,48,.12)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--bg);border-radius:var(--radius-s);padding:10px}
+.kpi .v{font-size:18px;font-weight:700}.kpi .l{font-size:12px;color:var(--muted)}.kpi .d{font-size:12px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.hero .up{color:#9ff0bf}.hero .dn{color:#ffb3b3}
+/* закладки досье - переносятся, без горизонтальной прокрутки */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:980px;padding:6px 12px;font-size:13.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .n{font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;background:rgba(0,0,0,.07)}
+.chip.on .n{background:rgba(255,255,255,.25)}
+.chip.red::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.chip.or::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.chip.gr::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border-radius:var(--radius-s);padding:12px;box-shadow:var(--shadow);border:1px solid var(--line);cursor:pointer;border-left-width:4px}
+.tile.red{border-left-color:var(--red)}.tile.or{border-left-color:var(--orange)}.tile.gr{border-left-color:var(--green)}.tile.gy{border-left-color:var(--line)}
+.tile .h{font-size:12.5px;color:var(--muted)}.tile .v{font-size:18px;font-weight:700;margin-top:2px}.tile .s{font-size:12.5px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart{background:var(--card);border-radius:var(--radius-s);padding:12px;border:1px solid var(--line)}
+.chart .ct{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.verdict{border-radius:var(--radius-s);padding:12px;background:var(--red-soft);margin-bottom:12px;font-size:14px}
+.actionbar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;justify-content:flex-end;border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:5}
+.paper{background:#fff;color:#111;border-radius:6px;padding:28px;box-shadow:0 2px 14px rgba(0,0,0,.08);max-width:820px;margin:0 auto}
+.paper h3{border-bottom:1px solid #ddd;padding-bottom:4px;margin:18px 0 8px}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.wa{color:var(--orange);font-weight:700}
+.banner{background:var(--accent-soft);border-radius:var(--radius-s);padding:10px 12px;font-size:13px;margin-bottom:14px}
+.tabbar{display:none}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px}
+.seg span{padding:6px 12px;border-radius:8px;font-size:13.5px;cursor:pointer}.seg span.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:600}
+.badge{background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){
+ .side{display:none}
+ .main{padding:14px 12px 96px}
+ .topbar h1{font-size:calc(var(--h1) - 4px)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .charts,.grid2{grid-template-columns:1fr}
+ table.t thead{display:none}
+ table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+ table.t tr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);margin-bottom:8px;padding:6px 10px}
+ table.t td{border:0;padding:4px 0;text-align:left}
+ table.t td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12.5px}
+ .num{text-align:left}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a{flex:1;text-align:center;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+ .tabbar a.on{color:var(--accent);font-weight:600}
+ .tabbar svg{width:22px;height:22px}
+ .actionbar{bottom:62px;border-radius:var(--radius-s)}
+ .paper{padding:16px}
+ .kv{grid-template-columns:1fr}.kv dt{font-size:12.5px;margin-top:4px}
+}
+
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.08);--accent:#0071e3;--accent-soft:rgba(0,113,227,.1);
+--red:#ff3b30;--red-soft:#ffecea;--orange:#ff9500;--orange-soft:#fff4e5;--green:#34c759;--green-soft:#e9f9ee;--gray:#8e8e93;
+--radius:18px;--radius-s:12px;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 18px rgba(0,0,0,.05);--side:#fbfbfd;--side-text:#1d1d1f;--side-active:rgba(0,113,227,.1);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;--h1:30px;--weight-h:700;--chart1:#0071e3;--chart2:#ff9500;--chart3:#34c759;--chart4:#af52de}
+.card{border:0}
+.btn{border-radius:980px}
+.hero{background:#fff}
+</style></head><body>
+<div class="app">
+ <nav class="side">
+  <div class="brand"><b>Контрагент Скан</b><span>Система проверки контрагентов</span></div>
+  <a data-go="search">🔍 Поиск по ИНН</a>
+  <a data-go="deals">✓ Сделки <span class="badge">3</span></a>
+  <div class="grp">Справочники</div>
+  <a data-go="staff">👥 Сотрудники</a>
+  <a data-go="branches">🏢 Филиалы и роли</a>
+  <a data-go="stoplist">⛔ Стоп-лист СБ</a>
+  <div class="grp">Администрирование</div>
+  <a data-go="settings">⚙ Настройки и ИИ</a>
+  <a data-go="expenses">₽ Расходы</a>
+  <a data-go="help">? Справка</a>
+ </nav>
+ <main class="main" id="main"></main>
+ <nav class="tabbar">
+  <a data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Поиск</a>
+  <a data-go="deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Сделки</a>
+  <a data-go="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Сотрудники</a>
+  <a data-go="refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Справочники</a>
+  <a data-go="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Ещё</a>
+ </nav>
+</div>
+
+<script>const THEME_TITLE='Вариант 1 - светлый, в стиле Apple';
+const M = id => document.getElementById(id);
+const fmt = (v,d=1) => v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const C = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* ---------- графики (SVG, ширина 100%) ---------- */
+function bars(labels, series, opt={}){ // series: [{name,color,data}]
+  const W=360,H=200,pl=38,pb=24,pt=12,pr=8; const all=series.flatMap(s=>s.data);
+  const mx=Math.max(0,...all), mn=Math.min(0,...all); const rng=(mx-mn)||1;
+  const y=v=>pt+(mx-v)/rng*(H-pt-pb); const n=labels.length, g=(W-pl-pr)/n, bw=Math.min(28,(g-8)/series.length);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let i=0;i<=4;i++){const v=mn+rng*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${C('--line')}"/><text x="${pl-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="${C('--muted')}">${fmt(v,v%1?1:0)}</text>`}
+  labels.forEach((l,i)=>{series.forEach((se,j)=>{const v=se.data[i];const x=pl+g*i+(g-bw*series.length)/2+bw*j;const y0=y(0),y1=y(v);
+    s+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${bw-2}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3" fill="${v<0&&opt.negRed?C('--red'):se.color}"/>`;
+    if(opt.values) s+=`<text x="${x+bw/2-1}" y="${v>=0?y1-4:y1+12}" font-size="10" text-anchor="middle" fill="${C('--text')}">${fmt(v,opt.dec??1)}</text>`});
+    s+=`<text x="${pl+g*i+g/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="${C('--muted')}">${l}</text>`});
+  return s+`</svg>`+(series.length>1?`<div class="legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join('')}</div>`:'');
+}
+function lines(labels, series, opt={}){
+  const W=360,H=200,pl=38,pb=24,pt=12,pr=10; const all=series.flatMap(s=>s.data).concat(opt.band||[]);
+  const mx=Math.max(...all)*1.1, mn=Math.min(0,...all); const rng=(mx-mn)||1; const y=v=>pt+(mx-v)/rng*(H-pt-pb);
+  const x=i=>pl+(W-pl-pr)*i/(labels.length-1);
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  if(opt.band) s+=`<rect x="${pl}" y="${y(opt.band[1])}" width="${W-pl-pr}" height="${y(opt.band[0])-y(opt.band[1])}" fill="${C('--green')}" opacity=".12"/><text x="${W-pr-2}" y="${y(opt.band[1])+12}" font-size="10" text-anchor="end" fill="${C('--green')}">норма</text>`;
+  for(let i=0;i<=4;i++){const v=mn+rng*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${C('--line')}"/><text x="${pl-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="${C('--muted')}">${fmt(v,opt.dec??1)}</text>`}
+  series.forEach(se=>{s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2.5" points="${se.data.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;se.data.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${se.color}"/>`)});
+  labels.forEach((l,i)=>s+=`<text x="${x(i)}" y="${H-6}" font-size="11" text-anchor="middle" fill="${C('--muted')}">${l}</text>`);
+  return s+`</svg>`+(series.length>1?`<div class="legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${se.name}</span>`).join('')}</div>`:'');
+}
+function hbars(items,opt={}){ // [{l,v,c}]
+  const mx=Math.max(...items.map(i=>i.v));const W=360,rh=30,H=items.length*rh+6;let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  items.forEach((it,i)=>{const w=(W-150)*it.v/mx;s+=`<text x="0" y="${i*rh+18}" font-size="12" fill="${C('--text')}">${it.l}</text><rect x="110" y="${i*rh+6}" width="${Math.max(2,w)}" height="16" rx="4" fill="${it.c||C('--chart1')}"/><text x="${116+w}" y="${i*rh+18}" font-size="11" fill="${C('--muted')}">${it.t||fmt(it.v)}</text>`});
+  return s+`</svg>`;
+}
+function donut(parts,center){const W=200,R=70,r=46,cx=100,cy=100;let a=-Math.PI/2,tot=parts.reduce((x,p)=>x+p.v,0),s=`<svg viewBox="0 0 ${W} 200" style="max-width:220px;margin:0 auto">`;
+  parts.forEach(p=>{const b=a+2*Math.PI*p.v/tot;const L=b-a>Math.PI?1:0;const P=(R0,t)=>[cx+R0*Math.cos(t),cy+R0*Math.sin(t)];const[x1,y1]=P(R,a),[x2,y2]=P(R,b),[x3,y3]=P(r,b),[x4,y4]=P(r,a);
+  s+=`<path d="M${x1},${y1} A${R},${R} 0 ${L} 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${L} 0 ${x4},${y4}Z" fill="${p.c}"/>`;a=b});
+  return s+`<text x="100" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="${C('--text')}">${center[0]}</text><text x="100" y="116" text-anchor="middle" font-size="11" fill="${C('--muted')}">${center[1]}</text></svg><div class="legend" style="justify-content:center">${parts.map(p=>`<span><i style="background:${p.c}"></i>${p.l}</span>`).join('')}</div>`}
+const chart=(t,svg)=>`<div class="chart"><div class="ct">${t}</div>${svg}</div>`;
+/* ---------- данные (вымышленные) ---------- */
+const Y=['2021','2022','2023','2024','2025'];
+const D={rev:[2.14,2.66,5.69,13.37,20.76],np:[-0.11,-0.49,-0.004,-0.79,-3.2],assets:[2.66,3.27,10.95,25.15,41.29],eq:[-2.83,-3.19,-3.16,-3.93,-3.23],
+ cur:[0.33,0.51,0.78,0.84,0.88],abs:[0.01,0.018,0.06,0.018,0.003],ar:[1.57,2.30,7.59,15.28,20.69],ap:[4.29,5.19,12.68,27.25,43.72],inv:[0.04,0.04,0.78,5.54,13.35]};
+const CO={name:'АО «Северный Монолит»',short:'АО «Северный Монолит»',inn:'7800000001',ogrn:'1027800000001',city:'Ленинградская обл.',deal:24,amount:'1 000 000 ₽'};
+/* ---------- экраны ---------- */
+const S={};
+S.search=()=>`
+<div class="topbar"><h1>Поиск по ИНН</h1></div>
+<div class="card"><div class="row" style="flex-wrap:nowrap"><input class="input" value="${CO.inn}"><button class="btn p">Найти</button></div></div>
+<div class="card"><div class="name" style="font-size:19px;font-weight:700">${CO.name}</div><div class="muted small">ИНН ${CO.inn} · действующая · с 1992 года · ${CO.city}</div>
+ <div class="card" style="background:var(--red-soft);box-shadow:none;margin:12px 0 0"><h3>Проверка заказчика для тендера</h3>
+ <dl class="kv"><dt>Суды ответчиком за 3 мес.</dt><dd><b>34 дела на 479 млн ₽</b> <span class="src">Checko, 08.12.2026</span></dd><dt>Налоговый долг</dt><dd><b>620,8 млн ₽</b> <span class="src">ФНС, 01.11.2026</span></dd></dl>
+ <div style="margin-top:8px;color:var(--red);font-weight:600">Не участвуем: иски за 3 месяца больше 10 млн ₽ · налоговый долг от 5 млн ₽</div></div>
+ <div class="row" style="margin-top:14px"><button class="btn p" data-go="form">Оформить сделку</button><button class="btn" data-go="deal">Открыть досье по заявке №24</button></div></div>
+<div class="card"><h2>Наш опыт</h2><div class="list">
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Задерживали оплату на 40 дней по договору 2025 года, акт сверки приложен. <div class="muted small">Петров Алексей · 12.11.2026 14:32 · 📎 Акт сверки.pdf</div></div></div>
+ <div class="it"><span class="tag t-gy">Сделка</span><div class="grow">Заявка №24 · 08.12.2026 · 1 000 000 ₽ · ждёт решения</div></div></div>
+ <button class="btn s" style="margin-top:8px">+ Добавить сведения</button></div>`;
+S.form=()=>`
+<div class="topbar"><span class="back" data-go="search">‹ Поиск</span></div>
+<div class="topbar"><h1>Новая заявка</h1></div>
+<div class="card"><div class="muted small">ИНН ${CO.inn} · ${CO.short}</div>
+ <div class="seg" style="margin:12px 0"><span class="on">Мы продаём</span><span>Мы покупаем</span><span>Тендер</span></div>
+ <dl class="kv"><dt>Сумма сделки</dt><dd><input class="input" value="1 000 000"></dd><dt>Маржа</dt><dd><input class="input" value="120 000"></dd><dt>Отсрочка, дней</dt><dd><input class="input" value="30"></dd>
+ <dt>Почта заказа</dt><dd><input class="input" placeholder="откуда пришёл заказ"></dd><dt>Телефон заказа</dt><dd><input class="input"></dd></dl>
+ <p class="small">Стоимость денег: <b>1 000 000 - 120 000 = 880 000 ₽ × 0,1% × 30 дн. = 26 400 ₽</b> ✎</p>
+ <button class="btn">📎 Приложить файлы</button></div>
+<div class="actionbar"><span class="muted small" style="margin-right:auto">После отправки система сама соберёт данные о компании (1-3 мин) и передаст заявку руководителю.</span><button class="btn p" data-go="deal">Отправить на проверку</button></div>`;
+const DEALS=[['24',CO.short,'08.12','1 000 000','отсрочка 30 дн.','Ждёт решения','red'],['21','ООО «Профстальпром»','07.12','500 000','отсрочка 20 дн.','Ждёт заключения','or'],['19','ООО «Ромашка-Строй»','05.12','2 400 000','отсрочка 45 дн.','Согласовано','gr'],['15','АО «Тендер-Пример»','01.12','1 500 000','тендер','Не участвуем','red'],['12','ООО «Северный ветер»','28.11','300 000','предоплата','Согласовано','gr']];
+S.deals=()=>`
+<div class="topbar"><h1>Сделки</h1><button class="btn p s" data-go="search">+ Новая</button></div>
+<div class="chips"><span class="chip on">Ждут моего решения <span class="n">3</span></span><span class="chip">Мои <span class="n">12</span></span><span class="chip">Команда <span class="n">48</span></span></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input class="input" placeholder="Название или ИНН" style="flex:1;min-width:160px"><button class="btn s">Филиал ▾</button><button class="btn s">Отдел / РОП ▾</button><button class="btn s">Статус ▾</button></div>
+<table class="t"><thead><tr><th>№</th><th>Контрагент</th><th>Дата ↓</th><th class="num">Сумма</th><th>Условия</th><th>Статус</th></tr></thead><tbody>
+${DEALS.map(d=>`<tr data-go="deal" style="cursor:pointer"><td data-l="№">${d[0]}</td><td><b>${d[1]}</b></td><td data-l="Дата">${d[2]}.2026</td><td class="num" data-l="Сумма">${d[3]} ₽</td><td data-l="Условия">${d[4]}</td><td><span class="dot d-${d[6]}"></span>${d[5]}</td></tr>`).join('')}
+</tbody></table></div>`;
+/* --- досье: закладки --- */
+const TABS=[['ov','Обзор',''],['fin','Финансы','red'],['law','Суды','red'],['fssp','Приставы','or'],['tax','Налоги','red'],['fed','Федресурс','red'],['rel','Связи',''],['cont','Контакты',''],['lic','Лицензии',''],['gz','Госзакупки','gr'],['ev','События',''],['our','Наш опыт','or'],['dec','Решение','']];
+let curTab='ov';
+const T={};
+T.ov=()=>`
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Обратите внимание</h2><div class="seg"><span class="on" onclick="rs(this,1)">Риски 9</span><span onclick="rs(this,0)">Сильные стороны 5</span></div></div>
+<div class="list" id="rk" style="margin-top:10px">
+ <div class="it"><span class="tag t-red">Критично</span><div class="grow">3 намерения кредиторов о банкротстве за 12 мес., последнее 27.11.2026 - ООО «Кадровый ресурс», ИНН 7800000002 <div class="src">Федресурс ✓</div></div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Налоговый долг 620,8 млн ₽ на 01.11.2026 <div class="src">ФНС ✓</div></div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Чистые активы −3,2 млрд ₽ при уставном капитале 4 млн ₽ <div class="src">ГИР БО ✓</div></div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Ответчик в 131 деле за 12 мес. на 1,5 млрд ₽ <div class="src">КАД ✓</div></div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Убыток 3,2 млрд ₽ за 2025 год, третий год подряд</div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Факторинг: долги компании уступают банку, 2 сообщения</div></div>
+ <div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">В 2025 году сменились владелец и генеральный директор</div></div></div>
+<div class="list" id="pl" style="margin-top:10px;display:none">
+ <div class="it"><span class="tag t-gr">Плюс</span><div class="grow">Работает 34 года, адрес достоверный, не массовый</div></div>
+ <div class="it"><span class="tag t-gr">Плюс</span><div class="grow">Выручка растёт 4 года подряд: 2,1 → 20,8 млрд ₽</div></div>
+ <div class="it"><span class="tag t-gr">Плюс</span><div class="grow">3 254 сотрудника, 20 открытых вакансий</div></div>
+ <div class="it"><span class="tag t-gr">Плюс</span><div class="grow">10 лицензий, госконтракты как поставщик на 1,3 млрд ₽</div></div>
+ <div class="it"><span class="tag t-gr">Плюс</span><div class="grow">Нет в РНП, санкциях, реестре иноагентов</div></div></div></div>
+<div class="tiles">
+ ${[['fin','Финансы','−3,2 млрд','убыток 2025','red'],['law','Суды','131 / 1,5 млрд','ответчик за 12 мес.','red'],['fssp','Приставы','7 / 2,1 млн','действующих','or'],['tax','Налоги','620,8 млн','долг на 01.11','red'],['fed','Федресурс','3 намерения','за 12 мес.','red'],['gz','Госзакупки','12 / 1,3 млрд','как поставщик','gr'],['rel','Связи','6 компаний','1 недействующая','gy'],['lic','Лицензии','10','действующих','gy']].map(t=>`<div class="tile ${t[4]}" onclick="tab('${t[0]}')"><div class="h">${t[1]} ›</div><div class="v">${t[2]}</div><div class="s">${t[3]}</div></div>`).join('')}
+</div>
+<div class="charts" style="margin-top:14px">${chart('Выручка и чистый результат, млрд ₽',bars(Y,[{name:'Выручка',color:C('--chart1'),data:D.rev},{name:'Чистый результат',color:C('--chart2'),data:D.np}],{negRed:true}))}${chart('Риски по разделам',donut([{l:'Критично',v:1,c:C('--red')},{l:'Важно учесть',v:8,c:C('--orange')},{l:'Чисто',v:6,c:C('--green')}],['15','разделов']))}</div>`;
+T.fin=()=>`
+<div class="verdict"><b>Вывод:</b> убыток третий год, собственный капитал отрицательный (−3,2 млрд ₽), денег почти нет (абсолютная ликвидность 0,003), долги поставщикам 43,7 млрд ₽ - в 2,1 раза больше выручки.</div>
+<div class="charts">
+ ${chart('Выручка и чистый результат, млрд ₽',bars(Y,[{name:'Выручка',color:C('--chart1'),data:D.rev},{name:'Чистый результат',color:C('--chart2'),data:D.np}],{negRed:true}))}
+ ${chart('Активы и собственный капитал, млрд ₽',bars(Y,[{name:'Активы',color:C('--chart1'),data:D.assets},{name:'Капитал',color:C('--chart4'),data:D.eq}],{negRed:true}))}
+ ${chart('Текущая ликвидность (норма 1,5-2,5)',lines(Y,[{name:'Текущая',color:C('--chart1'),data:D.cur}],{band:[1.5,2.5],dec:1}))}
+ ${chart('Дебиторка и кредиторка, млрд ₽',lines(Y,[{name:'Нам должны',color:C('--chart3'),data:D.ar},{name:'Мы должны',color:C('--red'),data:D.ap}],{dec:0}))}
+</div>
+<div class="grid2" style="margin-top:14px"><div class="card" style="margin:0"><h3>Коэффициенты</h3>
+<table class="t"><thead><tr><th>Показатель</th><th class="num">2024</th><th class="num">2025</th><th>Норма</th></tr></thead><tbody>
+${[['Рентабельность по чистой прибыли','−0,06','−0,15','от 0,05'],['Автономия (доля своих денег)','−0,16','−0,08','от 0,4'],['Платёжеспособность','−0,14','−0,07','от 1'],['Текущая ликвидность','0,84','0,88','1,5-2,5'],['Абсолютная ликвидность','0,018','0,003','0,2-0,5'],['Оборачиваемость запасов, дн.','145','207','до 90'],['Доля дебиторки в активах','0,61','0,50','до 0,35']].map(r=>`<tr><td>${r[0]}</td><td class="num" data-l="2024" style="color:var(--red)">${r[1]}</td><td class="num" data-l="2025" style="color:var(--red);font-weight:700">${r[2]}</td><td data-l="Норма" class="muted">${r[3]}</td></tr>`).join('')}
+</tbody></table></div>
+<div class="card" style="margin:0;background:var(--red-soft)"><h3>Кредитный лимит</h3><div style="font-size:20px;font-weight:700;color:var(--red)">не рассчитывается</div><p class="small">Есть критичный риск, капитал отрицательный. Решение - собственник или его делегат.</p><p class="small muted">Формула: меньшее из 10% капитала и месячной операционной прибыли; ×0,5 при автономии ниже 0,4.</p><h3 style="margin-top:12px">Сделка к выручке</h3><div style="font-size:20px;font-weight:700">0,005%</div></div></div>`;
+T.law=()=>`
+<div class="charts">${chart('Дела ответчиком по году начала, шт.',bars(['2024','2025','2026'],[{name:'Дел',color:C('--chart1'),data:[12,83,128]}],{values:true,dec:0}))}${chart('Сумма исков к компании, млн ₽',bars(['2024','2025','2026'],[{name:'млн',color:C('--red'),data:[21,699,1670]}],{values:true,dec:0}))}</div>
+<div class="card" style="margin-top:14px"><h3>Последние дела</h3><table class="t"><thead><tr><th>Дело</th><th>Истец</th><th class="num">Сумма</th><th>Исход</th></tr></thead><tbody>
+${[['А56-12896/2026','ООО «Уралинтерьер», ИНН 7800000003','257 695 ₽','рассматривается'],['А56-10021/2026','ООО «Спектр-Пример»','1,1 млн ₽','удовлетворено'],['А56-9956/2026','ООО «Прибор-Тест»','1,8 млн ₽','удовлетворено']].map(r=>`<tr><td><a>${r[0]}</a></td><td data-l="Истец">${r[1]}</td><td class="num" data-l="Сумма">${r[2]}</td><td data-l="Исход">${r[3]}</td></tr>`).join('')}</tbody></table><button class="btn s" style="margin-top:8px">Показать все 131 · Excel</button></div>`;
+T.fssp=()=>`
+<div class="charts">${chart('Действующие производства, остаток',hbars([{l:'ИП 366507',v:1.78,t:'1,8 млн'},{l:'ИП 366515',v:0.33,t:'334 тыс.'},{l:'ИП 363563',v:0.025,t:'25 тыс.'},{l:'ИП 338768',v:0.002,t:'0'}],{}))}${chart('По предмету',donut([{l:'Имущественные',v:5,c:C('--chart1')},{l:'Периодические',v:1,c:C('--chart2')},{l:'Налоги',v:1,c:C('--chart4')}],['7','производств']))}</div>
+<div class="card" style="margin-top:14px"><div class="list"><div class="it"><div class="grow"><b>ИП 338768/26 от 16.09.2026</b> · периодические платежи · остаток 0 ₽<div class="small">Взыскатель: ООО «Гелар-Пример», ИНН 7800000004 (по делу А56-20189/2026)</div></div></div>
+<div class="it"><div class="grow"><b>ИП 366507/26 от 26.11.2026</b> · имущественные взыскания · остаток 1,8 млн ₽<div class="small muted">Взыскатель в открытых данных не указан</div></div></div></div></div>`;
+T.tax=()=>`
+<div class="charts">${chart('Долг по видам налога, млн ₽ (01.11.2026)',hbars([{l:'Взносы',v:271.3,c:C('--red')},{l:'НДС',v:251.2,c:C('--red')},{l:'НДФЛ',v:97.8,c:C('--red')},{l:'Пени',v:0.6,c:C('--orange')}]))}${chart('Уплачено налогов, млрд ₽',bars(['2023','2024','2025'],[{name:'Уплачено',color:C('--chart3'),data:[0.9,1.6,2.2]}],{values:true}))}</div>
+<div class="card" style="margin-top:14px"><dl class="kv"><dt>Режим</dt><dd>общая система</dd><dt>Численность 2025</dt><dd>3 254 человека</dd><dt>Риск налоговой проверки</dt><dd><span class="tag t-or">да</span> низкая нагрузка, расходы больше доходов</dd></dl></div>`;
+T.fed=()=>`
+<div class="charts">${chart('Сообщения Федресурса по типам',hbars([{l:'Лицензии',v:13},{l:'Чистые активы',v:11,c:C('--orange')},{l:'Намерения кредит.',v:10,c:C('--red')},{l:'Отчётность',v:7},{l:'Факторинг',v:2,c:C('--orange')},{l:'Намерения должн.',v:2,c:C('--red')}]))}${chart('Намерения о банкротстве по месяцам 2026',bars(['май','июн','июл','авг','сен','окт','ноя'],[{name:'шт',color:C('--red'),data:[1,0,1,0,0,0,1]}],{dec:0}))}</div>
+<div class="card" style="margin-top:14px"><div class="list">${[['27.11.2026','ООО «Кадровый ресурс», ИНН 7800000002'],['31.07.2026','ООО ТД «Сильвер-Пример», ИНН 7800000005'],['29.05.2026','ООО «Стройстандарт-Пример», ИНН 7800000006']].map(r=>`<div class="it"><span class="tag t-red">${r[0]}</span><div class="grow">Намерение кредитора обратиться в суд о банкротстве · ${r[1]} <a class="src">fedresurs.ru ✓</a></div></div>`).join('')}</div></div>`;
+T.rel=()=>`
+<div class="card"><h3>Связи (уровень 1)</h3><svg viewBox="0 0 360 230" style="width:100%;max-width:520px;display:block;margin:0 auto">
+${[[180,40,'Директор','ИНН скрыт'],[60,110,'Учредитель','АО «Концерн-Пример»'],[300,110,'Дочерние','6 компаний'],[70,195,'Филиалы','3'],[180,205,'Предшественники','3'],[295,195,'По адресу','1']].map(n=>`<line x1="180" y1="115" x2="${n[0]}" y2="${n[1]}" stroke="${C('--line')}" stroke-width="2"/>`).join('')}
+<circle cx="180" cy="115" r="30" fill="${C('--accent')}"/><text x="180" y="119" fill="#fff" font-size="11" text-anchor="middle">${'Компания'}</text>
+${[[180,40,'Директор','ИНН скрыт'],[60,110,'Учредитель','АО «Концерн»'],[300,110,'Дочерние','6, 1 закрыта'],[70,195,'Филиалы','3'],[180,205,'Предшеств.','3'],[295,195,'По адресу','1']].map(n=>`<circle cx="${n[0]}" cy="${n[1]}" r="20" fill="${C('--card')}" stroke="${C('--accent')}" stroke-width="2"/><text x="${n[0]}" y="${n[1]+33}" font-size="10.5" text-anchor="middle" fill="${C('--text')}">${n[2]}</text><text x="${n[0]}" y="${n[1]+4}" font-size="9" text-anchor="middle" fill="${C('--muted')}">${n[3].length>8?'':n[3]}</text>`).join('')}
+</svg><p class="small muted" style="text-align:center">Дерево связей - отдельная серия. Нажатие на узел - список с ИНН.</p></div>
+<div class="card"><table class="t"><thead><tr><th>Компания</th><th>ИНН</th><th>Связь</th><th>Статус</th></tr></thead><tbody>
+${[['ООО «Дочка-1»','7800000010','дочерняя','действует'],['ООО «Союзстрой-Пример»','7800000011','дочерняя','<span style="color:var(--red)">не действует</span>'],['АО «Концерн-Пример»','7800000012','учредитель 99,5%','действует']].map(r=>`<tr><td><b>${r[0]}</b></td><td data-l="ИНН"><a>${r[1]}</a></td><td data-l="Связь">${r[2]}</td><td data-l="Статус">${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+T.cont=()=>`<div class="card"><dl class="kv"><dt>Сайт</dt><dd>monolit-example.ru</dd><dt>Почта</dt><dd>info@monolit-example.ru, tender@monolit-example.ru</dd><dt>Телефоны</dt><dd>+7 921 •••• 23, +7 813 •••• 74 и ещё 4 <div class="small muted">середина номеров скрыта источником</div></dd></dl>
+<div class="verdict" style="background:var(--green-soft);margin-top:12px">Сверка заказа: почта заказа <b>совпадает</b> с доменом компании; телефон заказа <b>совпадает</b> по видимым цифрам.</div></div>`;
+T.lic=()=>`<div class="charts">${chart('Лицензии по органам',donut([{l:'Ространснадзор',v:4,c:C('--chart1')},{l:'Минкультуры',v:3,c:C('--chart2')},{l:'Ростехнадзор',v:2,c:C('--chart3')},{l:'Прочие',v:1,c:C('--chart4')}],['10','действующих']))}${chart('Вакансии по зарплате, тыс. ₽',bars(['до 90','90-150','150-200','200+'],[{name:'вакансий',color:C('--chart1'),data:[6,8,4,2]}],{values:true,dec:0}))}</div>`;
+T.gz=()=>`<div class="charts">${chart('Госконтракты как поставщик, млн ₽',bars(['2017','2018','2019','2020'],[{name:'млн',color:C('--chart3'),data:[210,480,390,250]}],{values:true,dec:0}))}${chart('Основные заказчики',hbars([{l:'Госкорпорация',v:820},{l:'ФКУ',v:310},{l:'Театр',v:170}]))}</div>`;
+T.ev=()=>`<div class="card"><div class="chips"><span class="chip on">Все</span><span class="chip red">Банкротство</span><span class="chip">Суды</span><span class="chip">Приставы</span><span class="chip">Руководство</span></div><div class="list">
+${[['27.11.2026','t-red','банкротство','Кредитор объявил о намерении подать на банкротство'],['26.11.2026','t-or','приставы','Возбуждено производство на 1,8 млн ₽'],['04.12.2026','t-bl','суды','Компания подала иск на 8,8 млн ₽'],['19.05.2025','t-or','руководство','Сменился генеральный директор']].map(e=>`<div class="it"><div class="muted small" style="width:84px;flex:none">${e[0]}</div><div class="grow"><span class="tag ${e[1]}">${e[2]}</span> ${e[3]}</div></div>`).join('')}</div></div>`;
+T.our=()=>`<div class="card"><div class="list"><div class="it"><span class="tag t-or">Важно учесть</span><div class="grow">Задерживали оплату на 40 дней по договору 2025 года.<div class="muted small">Петров Алексей · 12.11.2026 14:32 · 📎 Акт сверки.pdf</div></div></div></div><button class="btn s">+ Добавить сведения</button></div>`;
+T.dec=()=>`<div class="card"><h3>Заключение РОПа</h3><p class="small">«Компания крупная, но с налоговым долгом и намерениями кредиторов. Рекомендую предоплату.» <span class="muted">Сидоров И. · 08.12.2026</span></p>
+<h3>Решение</h3><textarea class="input" rows="3" placeholder="Комментарий к решению"></textarea></div>`;
+function dossierBody(){return T[curTab]()}
+S.deal=()=>`
+<div class="topbar"><span class="back" data-go="deals">‹ Сделки</span><div class="row"><button class="btn s" data-go="export">⇩ Выгрузка</button><button class="btn s">↻ Обновить досье</button></div></div>
+<div class="hero"><div class="muted small">Сделка №${CO.deal} · заявка покупателя · ${CO.amount} · отсрочка 30 дн. · Ждёт решения</div>
+<div class="name">${CO.name}</div><div class="muted small">ИНН ${CO.inn} · ОГРН ${CO.ogrn} · с 1992 года</div>
+<div class="light"><span class="dot d-red" style="width:14px;height:14px"></span>Красный: 1 критичный риск, 8 - важно учесть</div>
+<div class="kpis"><div class="kpi"><div class="l">Выручка 2025</div><div class="v">20,8 млрд</div><div class="d up">+55%</div></div><div class="kpi"><div class="l">Результат</div><div class="v">−3,2 млрд</div><div class="d dn">убыток 3-й год</div></div><div class="kpi"><div class="l">Возраст</div><div class="v">34 года</div><div class="d">с 1992</div></div><div class="kpi"><div class="l">Сотрудники</div><div class="v">3 254</div><div class="d up">+2 467</div></div><div class="kpi"><div class="l">Сделка к выручке</div><div class="v">0,005%</div><div class="d">лимит: нет</div></div></div></div>
+<div class="chips">${TABS.map(t=>`<span class="chip ${t[2]} ${curTab===t[0]?'on':''}" onclick="tab('${t[0]}')">${t[1]}</span>`).join('')}</div>
+<div id="tb">${dossierBody()}</div>
+<div class="actionbar"><button class="btn">Отказ ▾</button><button class="btn p">Согласовать</button></div>`;
+S.export=()=>`
+<div class="topbar"><span class="back" data-go="deal">‹ Сделка №24</span><div class="row"><button class="btn s">Excel</button><button class="btn s">Word</button><button class="btn p s">PDF</button></div></div>
+<div class="paper"><div class="row" style="justify-content:space-between"><b>Проверка должной осмотрительности</b><span class="small muted">08.12.2026 12:56</span></div>
+<h2 style="margin:8px 0 2px">${CO.name}</h2><div class="small muted">ИНН ${CO.inn} · ОГРН ${CO.ogrn} · сделка №24, ${CO.amount}, отсрочка 30 дн.</div>
+<div class="light"><span class="dot d-red"></span>Красный: 1 критичный, 8 важно учесть</div>
+<h3>1. Финансы</h3><div class="charts">${chart('Выручка и результат, млрд ₽',bars(Y,[{name:'Выручка',color:C('--chart1'),data:D.rev},{name:'Результат',color:C('--chart2'),data:D.np}],{negRed:true}))}${chart('Текущая ликвидность',lines(Y,[{name:'',color:C('--chart1'),data:D.cur}],{band:[1.5,2.5]}))}</div>
+<p><span class="no">✗</span> Убыток 3,2 млрд ₽, капитал −3,2 млрд ₽, кредитный лимит не рассчитывается</p>
+<h3>2. Суды и приставы</h3><div class="charts">${chart('Дела ответчиком, шт.',bars(['2024','2025','2026'],[{name:'',color:C('--chart1'),data:[12,83,128]}],{values:true,dec:0}))}${chart('Приставы, остаток',hbars([{l:'ИП 366507',v:1.78,t:'1,8 млн'},{l:'ИП 366515',v:0.33,t:'334 тыс.'},{l:'ИП 363563',v:0.025,t:'25 тыс.'}]))}</div>
+<p><span class="no">✗</span> 131 дело ответчиком за 12 мес. на 1,5 млрд ₽ · 7 производств на 2,1 млн ₽</p>
+<h3>3. Налоги</h3>${chart('Долг по видам, млн ₽',hbars([{l:'Взносы',v:271.3,c:C('--red')},{l:'НДС',v:251.2,c:C('--red')},{l:'НДФЛ',v:97.8,c:C('--red')}]))}
+<h3>4. Федресурс</h3>${chart('Сообщения по типам',hbars([{l:'Намерения кредит.',v:10,c:C('--red')},{l:'Чистые активы',v:11,c:C('--orange')},{l:'Факторинг',v:2,c:C('--orange')}]))}
+<h3>5. Репутация и признаки однодневки</h3><p><span class="ok">✓</span> 34 года, адрес достоверный · <span class="ok">✓</span> нет в РНП, санкциях, реестре иноагентов · <span class="ok">✓</span> стоп-лист СБ: нет · <span class="wa">!</span> блокировки счетов не проверены</p>
+<h3>6. Заключение и решение</h3><p class="small">Заключение РОПа, решение, кто и когда - из сделки.</p>
+<p class="small muted">Проверка в целях должной осмотрительности (письма ФНС России от 11.02.2010 № 3-7-07/84, от 17.10.2012 № АС-4-2/17710, от 10.03.2021 № БВ-4-7/3060@). Источники и даты фактов - в приложении.</p></div>`;
+const STAFF=[['Сидоров Игорь','РОП','Филиал Центр','5 000 000 ₽','подключён'],['Петров Алексей','Менеджер','Филиал Центр','-','подключён'],['Кузнецова Анна','Директор филиала','Филиал Северо-Запад','20 000 000 ₽','подключена'],['Орлов Максим','Тендерный специалист','Филиал Центр','-','ожидает']];
+S.staff=()=>`<div class="topbar"><h1>Сотрудники</h1><button class="btn p s">+ Добавить</button></div>
+<div class="card"><input class="input" placeholder="Поиск по ФИО" style="margin-bottom:10px"><table class="t"><thead><tr><th>ФИО</th><th>Роль</th><th>Филиал</th><th class="num">Лимит решения</th><th>Telegram</th></tr></thead><tbody>
+${STAFF.map(s=>`<tr data-go="emp" style="cursor:pointer"><td><b>${s[0]}</b></td><td data-l="Роль">${s[1]}</td><td data-l="Филиал">${s[2]}</td><td class="num" data-l="Лимит">${s[3]}</td><td data-l="Telegram"><span class="tag ${s[4]==='ожидает'?'t-or':'t-gr'}">${s[4]}</span></td></tr>`).join('')}</tbody></table></div>`;
+S.emp=()=>`<div class="topbar"><span class="back" data-go="staff">‹ Сотрудники</span></div><div class="topbar"><h1>Сидоров Игорь</h1></div>
+<div class="card"><dl class="kv"><dt>Роль</dt><dd>РОП</dd><dt>Филиал</dt><dd>Филиал Центр</dd><dt>Руководитель</dt><dd>Кузнецова Анна</dd><dt>Лимит решения</dt><dd>5 000 000 ₽</dd><dt>Telegram</dt><dd><span class="tag t-gr">подключён</span></dd><dt>Подчинённые</dt><dd>4 менеджера</dd></dl>
+<div class="row" style="margin-top:12px"><button class="btn s">Изменить</button><button class="btn s">Сбросить подключение</button></div></div>`;
+S.branches=()=>`<div class="topbar"><h1>Филиалы и роли</h1><button class="btn p s">+ Филиал</button></div>
+<div class="card"><h3>Филиалы</h3><div class="list">${[['Филиал Центр',18],['Филиал Северо-Запад',9],['Тендерный отдел',3]].map(b=>`<div class="it"><div class="grow"><b>${b[0]}</b><div class="muted small">${b[1]} сотрудников</div></div><button class="btn s">⋯</button></div>`).join('')}</div></div>
+<div class="card"><h3>Роли (фиксированные)</h3><div class="list">${[['Менеджер','создаёт заявки, видит свои'],['РОП','заключение по заявкам команды'],['Директор филиала','решение в пределах лимита'],['Управляющий','решение по филиалам'],['Собственник','красные заявки и любые суммы'],['СБ','стоп-лист']].map(r=>`<div class="it"><div class="grow"><b>${r[0]}</b><div class="muted small">${r[1]}</div></div></div>`).join('')}</div></div>`;
+S.stoplist=()=>`<div class="topbar"><h1>Стоп-лист СБ</h1><div class="row"><button class="btn s">⇩ Шаблон</button><button class="btn p s">⇧ Загрузить файл</button></div></div>
+<div class="card"><input class="input" placeholder="ИНН, почта, телефон, счёт" style="margin-bottom:10px"><table class="t"><thead><tr><th>Компания</th><th>Тип</th><th>Случаев</th><th>Добавлено</th></tr></thead><tbody>
+${[['ООО «Фальш-Пример», ИНН 7800000020','<span class="tag t-red">мошенник</span>','2','14.11.2026'],['ООО «Настоящая-Пример», ИНН 7800000021','<span class="tag t-or">под видом</span>','1','02.12.2026'],['ИП Пример, ИНН скрыт','<span class="tag t-red">долг</span>','1','20.10.2026']].map(r=>`<tr><td><b>${r[0]}</b></td><td data-l="Тип">${r[1]}</td><td data-l="Случаев">${r[2]}</td><td data-l="Добавлено">${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+S.settings=()=>`<div class="topbar"><h1>Настройки и ИИ</h1></div>
+<div class="card"><h3>Источники данных</h3><div class="list">${[['Checko','100 бесплатных запросов в сутки, сегодня 21','t-gr','работает'],['API-ФНС','бесплатный тариф','t-gr','работает'],['Работа России','вакансии по ОГРН','t-gr','работает'],['Блокировки счетов','API-ФНС, платно','t-gy','не подключено']].map(s=>`<div class="it"><div class="grow"><b>${s[0]}</b><div class="muted small">${s[1]}</div></div><span class="tag ${s[2]}">${s[3]}</span></div>`).join('')}</div></div>
+<div class="card"><h3>Модели ИИ</h3><div class="list"><div class="it"><div class="grow"><b>Свой шлюз - поиск</b><div class="muted small">sonar-pro · приоритет 50</div></div><span class="tag t-gr">включено</span></div><div class="it"><div class="grow"><b>Свой шлюз - разбор</b><div class="muted small">auto · приоритет 50</div></div><span class="tag t-gr">включено</span></div></div></div>
+<div class="card"><h3>Пороги</h3><dl class="kv"><dt>Суды для тендера, 3 мес.</dt><dd>10 000 000 ₽</dd><dt>Налоговый долг для тендера</dt><dd>5 000 000 ₽</dd><dt>Кредитный лимит</dt><dd>10% капитала; ×0,5 при автономии &lt; 0,4</dd></dl></div>`;
+S.expenses=()=>`<div class="topbar"><h1>Расходы</h1><div class="seg"><span>Неделя</span><span class="on">Месяц</span><span>Год</span></div></div>
+<div class="charts">${chart('Расходы по дням, ₽',bars(['1','2','3','4','5','6','7','8'],[{name:'₽',color:C('--chart1'),data:[0.4,0.9,0.2,1.1,0.6,0.3,0.8,1.2]}],{dec:1}))}${chart('По филиалам',donut([{l:'Центр',v:60,c:C('--chart1')},{l:'Северо-Запад',v:30,c:C('--chart2')},{l:'Тендер',v:10,c:C('--chart3')}],['5,5 ₽','за месяц']))}</div>
+<div class="card" style="margin-top:14px"><table class="t"><thead><tr><th>Сотрудник</th><th class="num">Вызовов</th><th class="num">Сумма</th></tr></thead><tbody><tr><td><b>Петров Алексей</b></td><td class="num" data-l="Вызовов">42</td><td class="num" data-l="Сумма">2,10 ₽</td></tr><tr><td><b>Орлов Максим</b></td><td class="num" data-l="Вызовов">31</td><td class="num" data-l="Сумма">1,55 ₽</td></tr></tbody></table></div>`;
+S.help=()=>`<div class="topbar"><h1>Справка</h1></div><div class="card"><input class="input" placeholder="Поиск по справке" style="margin-bottom:10px"><div class="list">${['Как оформить сделку','Что значит светофор','Досье: разделы и источники','Кредитный лимит и коэффициенты','Наш опыт: заметки и файлы','Стоп-лист СБ','Ошибки и что делать'].map(a=>`<div class="it"><div class="grow">${a}</div><span class="muted">›</span></div>`).join('')}</div></div>`;
+S.refs=()=>`<div class="topbar"><h1>Справочники</h1></div><div class="card"><div class="list">${[['branches','Филиалы и роли'],['stoplist','Стоп-лист СБ'],['staff','Сотрудники']].map(r=>`<div class="it" data-go="${r[0]}" style="cursor:pointer"><div class="grow">${r[1]}</div><span class="muted">›</span></div>`).join('')}</div></div>`;
+S.more=()=>`<div class="topbar"><h1>Ещё</h1></div><div class="card"><div class="list">${[['settings','Настройки и ИИ'],['expenses','Расходы'],['help','Справка']].map(r=>`<div class="it" data-go="${r[0]}" style="cursor:pointer"><div class="grow">${r[1]}</div><span class="muted">›</span></div>`).join('')}</div></div>`;
+/* ---------- навигация ---------- */
+const NAVMAP={form:'search',deal:'deals',export:'deals',emp:'staff',branches:'refs',stoplist:'refs',settings:'more',expenses:'more',help:'more'};
+let cur='deal';
+function go(s){cur=s;M('main').innerHTML=`<div class="banner">Макет · данные вымышленные · ${THEME_TITLE} · <a href="index.html">другой вариант</a></div>`+S[s]();
+ document.querySelectorAll('[data-go]').forEach(a=>{a.classList.toggle('on',a.closest('.side,.tabbar')&&(a.dataset.go===s||a.dataset.go===NAVMAP[s]||(s==='staff'&&a.dataset.go==='staff')))});window.scrollTo(0,0)}
+function tab(t){curTab=t;M('tb').innerHTML=dossierBody();document.querySelectorAll('.chips .chip').forEach((c,i)=>{if(TABS[i])c.classList.toggle('on',TABS[i][0]===t)})}
+function rs(el,r){el.parentElement.querySelectorAll('span').forEach(x=>x.classList.remove('on'));el.classList.add('on');M('rk').style.display=r?'':'none';M('pl').style.display=r?'none':''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+go(location.hash?location.hash.slice(1):'deal');
+</script></body></html>
